@@ -140,7 +140,7 @@ export function ErrorTable({ entries }: ErrorTableProps) {
                             {entry.message}
                           </TableCell>
                           <TableCell className="font-mono text-xs text-muted-foreground">
-                            {entry.timestamp ? entry.timestamp.toLocaleTimeString() : '-'}
+                            {entry.timestamp ? new Date(entry.timestamp).toLocaleTimeString() : '-'}
                           </TableCell>
                         </TableRow>
                       )
@@ -189,7 +189,7 @@ export function ErrorTable({ entries }: ErrorTableProps) {
                   <div>
                     <h4 className="text-sm font-semibold mb-2 text-muted-foreground">Timestamp</h4>
                     <p className="font-mono text-sm">
-                      {selectedEntry.timestamp.toLocaleString()}
+                      {new Date(selectedEntry.timestamp).toLocaleString()}
                     </p>
                   </div>
                 )}

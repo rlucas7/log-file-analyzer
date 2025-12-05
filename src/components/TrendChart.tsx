@@ -36,14 +36,19 @@ export function TrendChart({ data }: TrendChartProps) {
       .append('g')
       .attr('transform', `translate(${margin.left},${margin.top})`)
 
-    const groupedBySeverity = d3.group(data, d => d.severity)
+    const dataWithDates = data.map(d => ({
+      ...d,
+      timestamp: new Date(d.timestamp)
+    }))
+
+    const groupedBySeverity = d3.group(dataWithDates, d => d.severity)
 
     const x = d3.scaleTime()
-      .domain(d3.extent(data, d => d.timestamp) as [Date, Date])
+      .domain(d3.extent(dataWithDates, d => d.timestamp) as [Date, Date])
       .range([0, width])
 
     const y = d3.scaleLinear()
-      .domain([0, d3.max(data, d => d.count) || 0])
+      .domain([0, d3.max(dataWithDates, d => d.count) || 0])
       .nice()
       .range([height, 0])
 
